@@ -31,10 +31,20 @@ export class ElectionsComponent implements OnInit {
   }
 
   loadElections() {
+    this.loading.set(true);
     this.electionService.getAll1().subscribe({
         next: (response) => {
-            console.log('Odpowiedź z API:', response);
+            const elections: Election[] = response.map((v: any) => ({
+            id: -1,
+            name: v.name
+        }));
+        this.elections.set(elections);
+        this.loading.set(false);
         },
+        error: (error) => {
+            this.errorMessage.set('Błąd przy pobieraniu listy: ' + error.message);
+            this.loading.set(false);
+        }
     });
   }
 

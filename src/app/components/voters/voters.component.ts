@@ -31,10 +31,21 @@ export class VotersComponent implements OnInit {
   }
 
   loadVoters() {
+    this.loading.set(true);
     this.voterService.getAll().subscribe({
         next: (response) => {
-            console.log('Odpowiedź z API:', response);
+            const voters: Voter[] = response.map((v: any) => ({
+            id: -1,
+            name: v.name,
+            blocked: v.blocked ?? false
+        }));
+        this.voters.set(voters);
+        this.loading.set(false);
         },
+        error: (error) => {
+            this.errorMessage.set('Błąd przy pobieraniu listy: ' + error.message);
+            this.loading.set(false);
+        }
     });
   }
 

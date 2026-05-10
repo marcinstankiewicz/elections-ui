@@ -1,0 +1,68 @@
+<div class="elections-container">
+  <h1>Zarządzanie Wyborami</h1>
+  
+  <div class="form-section">
+    <h2>Utwórz nowe wybory</h2>
+    <form (ngSubmit)="createElection()" class="form">
+      <div class="form-group">
+        <label for="electionName">Nazwa wyborów:</label>
+        <input
+          id="electionName"
+          type="text"
+          [(ngModel)]="electionName"
+          name="electionName"
+          placeholder="np. Wybory prezydenckie 2026"
+          class="input"
+        />
+      </div>
+      <button
+        type="submit"
+        [disabled]="loading()"
+        class="btn btn-primary"
+      >
+        {{ loading() ? 'Tworzenie...' : 'Utwórz wybory' }}
+      </button>
+      @if (successMessage()) {
+        <div class="success-message">{{ successMessage() }}</div>
+      }
+      @if (errorMessage()) {
+        <div class="error-message">{{ errorMessage() }}</div>
+      }
+    </form>
+  </div>
+
+  <div class="elections-section">
+    <h2>Dodaj opcje do wyborów</h2>
+    @if (elections().length > 0) {
+      <div class="elections-list">
+        @for (election of elections(); track election.id) {
+          <div class="election-item">
+            <div class="election-header">
+              <h3>{{ election.name }}</h3>
+              <span class="election-id">#{{ election.id }}</span>
+            </div>
+
+            <div class="option-form">
+              <input
+                type="text"
+                [ngModel]="getOptionName(election.id)"
+                (ngModelChange)="setOptionName(election.id, $event)"
+                placeholder="Nazwa opcji"
+                class="input-small"
+              />
+              <button
+                (click)="addOption(election.id)"
+                [disabled]="loading()"
+                class="btn btn-secondary"
+              >
+                Dodaj opcję
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="no-data">Brak wyborów. Utwórz pierwsze wybory powyżej.</p>
+    }
+  </div>
+</div>

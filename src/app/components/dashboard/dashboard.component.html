@@ -1,0 +1,24 @@
+<div class="dashboard">
+  <h1>System Wyborczy</h1>
+  <p>Zarządzaj wyborami, głosami i wyborcami</p>
+  
+  <div class="cards">
+    <div class="card">
+      <h2>🗳️ Wybory</h2>
+      <p>Dodaj nowe wybory i opcje do głosowania</p>
+      <a [routerLink]="'/elections'" class="btn">Zarządzaj wyborami</a>
+    </div>
+    
+    <div class="card">
+      <h2>👥 Wyborcy</h2>
+      <p>Dodaj i zarządzaj listą wyborcami</p>
+      <a [routerLink]="'/voters'" class="btn">Zarządzaj wyborcami</a>
+    </div>
+    
+    <div class="card">
+      <h2>✅ Głosowanie</h2>
+      <p>Oddaj głos w wybranym głosowaniu</p>
+      <a [routerLink]="'/voting'" class="btn">Głosuj</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="voters-container">
+  <h1>Zarządzanie Wyborcami</h1>
+
+  <div class="form-section">
+    <h2>Dodaj nowego wyborcę</h2>
+    <form (ngSubmit)="addVoter()" class="form">
+      <div class="form-group">
+        <label for="voterName">Imię i nazwisko:</label>
+        <input
+          id="voterName"
+          type="text"
+          [(ngModel)]="voterName"
+          name="voterName"
+          placeholder="np. Jan Kowalski"
+          class="input"
+        />
+      </div>
+      <button
+        type="submit"
+        [disabled]="loading()"
+        class="btn btn-primary"
+      >
+        {{ loading() ? 'Dodawanie...' : 'Dodaj wyborcę' }}
+      </button>
+      @if (successMessage()) {
+        <div class="success-message">{{ successMessage() }}</div>
+      }
+      @if (errorMessage()) {
+        <div class="error-message">{{ errorMessage() }}</div>
+      }
+    </form>
+  </div>
+
+  <div class="voters-section">
+    <h2>Lista wyborców ({{ voters().length }})</h2>
+    @if (voters().length > 0) {
+      <div class="voters-list">
+        @for (voter of voters(); track voter.id) {
+          <div
+            class="voter-item"
+            [class.blocked]="voter.blocked"
+          >
+            <div class="voter-info">
+              <span class="voter-name">{{ voter.name }}</span>
+              <span class="voter-id">#{{ voter.id }}</span>
+              @if (voter.blocked) {
+                <span class="badge-blocked">Zablokowany</span>
+              }
+            </div>
+            <div class="voter-actions">
+              @if (voter.blocked) {
+                <button
+                  (click)="unblockVoter(voter.id)"
+                  [disabled]="loading()"
+                  class="btn btn-success-small"
+                >
+                  Odblokuj
+                </button>
+              } @else {
+                <button
+                  (click)="blockVoter(voter.id)"
+                  [disabled]="loading()"
+                  class="btn btn-danger-small"
+                >
+                  Zablokuj
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="no-data">Brak wyborców. Dodaj pierwszego wyborce powyżej.</p>
+    }
+  </div>
+</div>

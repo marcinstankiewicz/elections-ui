@@ -1,5 +1,4 @@
 .gitignore
-.openapi-generator-ignore
 README.md
 api.base.service.ts
 api.module.ts
@@ -14,6 +13,8 @@ index.ts
 model/addOptionResponseDTO.ts
 model/addVoterResponseDTO.ts
 model/createElectionResponseDTO.ts
+model/getElectionsResponseDTO.ts
+model/getVotersResponseDTO.ts
 model/models.ts
 model/voteRequestDTO.ts
 param.ts

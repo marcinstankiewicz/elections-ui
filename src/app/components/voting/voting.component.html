@@ -1,0 +1,78 @@
+<div class="voting-container">
+  <h1>System Głosowania</h1>
+
+  <div class="voting-form">
+    <div class="form-group">
+      <label for="voterId">Wybór wyborcy:</label>
+      <input
+        id="voterId"
+        type="number"
+        [(ngModel)]="voterId"
+        name="voterId"
+        placeholder="Wpisz ID wyborcy"
+        class="input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="electionId">Wybór wyborów:</label>
+      <input
+        id="electionId"
+        type="number"
+        [(ngModel)]="electionId"
+        name="electionId"
+        placeholder="Wpisz ID wyborów"
+        class="input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="optionId">Wybór opcji:</label>
+      <input
+        id="optionId"
+        type="number"
+        [(ngModel)]="optionId"
+        name="optionId"
+        placeholder="Wpisz ID opcji"
+        class="input"
+      />
+    </div>
+
+    <button
+      (click)="submitVote()"
+      [disabled]="loading()"
+      class="btn btn-primary btn-lg"
+    >
+      {{ loading() ? 'Oddawanie głosu...' : 'Oddaj głos' }}
+    </button>
+
+    @if (successMessage()) {
+      <div class="success-message">{{ successMessage() }}</div>
+    }
+    @if (errorMessage()) {
+      <div class="error-message">{{ errorMessage() }}</div>
+    }
+  </div>
+
+  <div class="info-section">
+    <h2>Instrukcja</h2>
+    <ol>
+      <li>Wpisz swoje ID wyborcy (otrzymane przy rejestracji)</li>
+      <li>Podaj ID wyborów, w których chcesz wziąć udział</li>
+      <li>Wybierz opcję, na którą chcesz głosować</li>
+      <li>Kliknij przycisk "Oddaj głos"</li>
+    </ol>
+
+    <h3>Jak znaleźć ID?</h3>
+    <ul>
+      <li><strong>ID wyborcy:</strong> Wyświetlane jest po dodaniu wyborcy w sekcji "Zarządzaj wyborcami"</li>
+      <li><strong>ID wyborów:</strong> Wyświetlane jest po utworzeniu wyborów w sekcji "Zarządzaj wyborami"</li>
+      <li><strong>ID opcji:</strong> Wyświetlane jest po dodaniu opcji do wyborów</li>
+    </ul>
+  </div>
+
+  <div class="vote-stats">
+    <h2>Statystyka głosowania</h2>
+    <p>Łącznie oddanych głosów: <strong>{{ voteCount() }}</strong></p>
+  </div>
+</div>

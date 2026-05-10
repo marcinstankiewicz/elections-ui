@@ -27,6 +27,25 @@ paths:
               schema:
                 type: string
   /voters:
+    get:
+      tags:
+        - voter-controller
+      operationId: getAll
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GetVotersResponseDTO'
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
     post:
       tags:
         - voter-controller
@@ -93,6 +112,25 @@ paths:
               schema:
                 type: string
   /elections:
+    get:
+      tags:
+        - election-controller
+      operationId: getAll_1
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GetElectionsResponseDTO'
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
     post:
       tags:
         - election-controller
@@ -178,3 +216,13 @@ components:
         id:
           type: integer
           format: int64
+    GetVotersResponseDTO:
+      type: object
+      properties:
+        name:
+          type: string
+    GetElectionsResponseDTO:
+      type: object
+      properties:
+        name:
+          type: string

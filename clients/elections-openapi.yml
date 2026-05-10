@@ -1,0 +1,180 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+  - url: 'http://localhost:8080'
+    description: Generated server url
+paths:
+  /votes:
+    post:
+      tags:
+        - vote-controller
+      operationId: vote
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoteRequestDTO'
+        required: true
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
+  /voters:
+    post:
+      tags:
+        - voter-controller
+      operationId: add
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AddVoterResponseDTO'
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
+  '/voters/{id}/unblock':
+    post:
+      tags:
+        - voter-controller
+      operationId: unblock
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
+  '/voters/{id}/block':
+    post:
+      tags:
+        - voter-controller
+      operationId: block
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
+  /elections:
+    post:
+      tags:
+        - election-controller
+      operationId: createElection
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CreateElectionResponseDTO'
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
+  '/elections/{id}/options':
+    post:
+      tags:
+        - election-controller
+      operationId: addOption
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AddOptionResponseDTO'
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: string
+components:
+  schemas:
+    VoteRequestDTO:
+      type: object
+      properties:
+        voterId:
+          type: integer
+          format: int64
+        electionId:
+          type: integer
+          format: int64
+        optionId:
+          type: integer
+          format: int64
+    AddVoterResponseDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+    CreateElectionResponseDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+    AddOptionResponseDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64

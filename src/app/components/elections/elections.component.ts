@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ElectionControllerService } from '../../api/api/electionController.service';
@@ -16,7 +16,7 @@ interface Election {
   templateUrl: './elections.component.html',
   styleUrl: './elections.component.css'
 })
-export class ElectionsComponent {
+export class ElectionsComponent implements OnInit {
   electionName = signal('');
   private optionNamesData = signal<Record<number, string>>({});
   elections = signal<Election[]>([]);
@@ -25,6 +25,18 @@ export class ElectionsComponent {
   errorMessage = signal('');
 
   constructor(private electionService: ElectionControllerService) {}
+
+  ngOnInit(): void {
+    this.loadElections();
+  }
+
+  loadElections() {
+    this.electionService.getAll1().subscribe({
+        next: (response) => {
+            console.log('Odpowiedź z API:', response);
+        },
+    });
+  }
 
   getOptionName(electionId: number): string {
     return this.optionNamesData()[electionId] || '';

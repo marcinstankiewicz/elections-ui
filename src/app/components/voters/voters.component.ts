@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { VoterControllerService } from '../../api/api/voterController.service';
@@ -17,7 +17,7 @@ interface Voter {
   templateUrl: './voters.component.html',
   styleUrl: './voters.component.css'
 })
-export class VotersComponent {
+export class VotersComponent implements OnInit {
   voterName = signal('');
   voters = signal<Voter[]>([]);
   loading = signal(false);
@@ -25,6 +25,18 @@ export class VotersComponent {
   errorMessage = signal('');
 
   constructor(private voterService: VoterControllerService) {}
+
+  ngOnInit(): void {
+    this.loadVoters();
+  }
+
+  loadVoters() {
+    this.voterService.getAll().subscribe({
+        next: (response) => {
+            console.log('Odpowiedź z API:', response);
+        },
+    });
+  }
 
   addVoter() {
     const name = this.voterName().trim();
